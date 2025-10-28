@@ -48,7 +48,7 @@ public class PageEventController {
                     Map<String,Long> stringLongMap=new HashMap<>();
                     ReadOnlyWindowStore<String,Long> windowStore = interactiveQueryServices.getQueryableStore("count-store", QueryableStoreTypes.windowStore());
                     Instant now = Instant.now();
-                    Instant from = now.minusMillis(5000);
+                    Instant from = now.minusSeconds(5);
                     KeyValueIterator<Windowed<String>,Long> fetchAll = windowStore.fetchAll(from,now);
                     while(fetchAll.hasNext()){
                         KeyValue<Windowed<String>,Long> next = fetchAll.next();
